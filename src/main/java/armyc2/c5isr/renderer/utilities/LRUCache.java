@@ -64,7 +64,9 @@ public class LRUCache<T> {
          */
         public T get(String key)
         {
-                lock.readLock().lock();
+                // get() reorders the linked list, so it needs the exclusive write lock;
+                // a shared read lock lets concurrent gets corrupt prev/next/mru/lru.
+                lock.writeLock().lock();
                 try {
                         LRUEntry<T> tempLRUEntry = container.get(key);
                         if (tempLRUEntry == null) {
@@ -102,7 +104,7 @@ public class LRUCache<T> {
                 }
                 finally
                 {
-                        lock.readLock().unlock();
+                        lock.writeLock().unlock();
                 }
 
         }
