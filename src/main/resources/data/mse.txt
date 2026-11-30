@@ -179,7 +179,7 @@
 		Chemical Biological Radiological Nuclear Defense		140100	15,16
 			Motorized	140102	15,16
 			Reconnaissance	140103	15,16
-			Reconnaissance Armoured	140104	15,16
+			Reconnaissance Armoured	140104	16
 			Reconnaissance Equipped	140105	15,16
 			Chemical, Biological, Radiological, Nuclear, and High-Yield Explosives	140106	15,16
 		Combat Support (Maneuver Enhancement)		140200	15,16

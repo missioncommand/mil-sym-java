@@ -328,7 +328,6 @@ public class SVGLookup {
                 case 111003:
                 case 111004:
                 case 111005:
-                case 111500:
                 case 120100:
                 case 120300:
                 case 120400:
