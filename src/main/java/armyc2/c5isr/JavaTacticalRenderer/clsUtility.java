@@ -1171,7 +1171,7 @@ public final class clsUtility {
                     stroke = getLineStroke(lineThickness, 0, tg.get_lineCap(), BasicStroke.JOIN_ROUND);
                     arrowHeadShape.setStroke(stroke);
                 }
-            } else if (tg.get_LineType() == TacticalLines.DIRATKGND || tg.get_LineType() == TacticalLines.DIRATKSPT || tg.get_LineType() == TacticalLines.EXPLOIT || lineType == TacticalLines.INFILTRATION) {
+            } else if (tg.get_LineType() == TacticalLines.DIRATKGND || tg.get_LineType() == TacticalLines.DIRATKSPT || tg.get_LineType() == TacticalLines.EXPLOIT) {
                 // Make arrowhead shape solid even if tg.get_LineStyle() isn't
                 Shape2 arrowHeadShape = shapes.get(1);
                 arrowHeadShape.set_Style(0);
