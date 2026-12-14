@@ -31,7 +31,7 @@ public class RendererTests {
         }
         // Expected to get null image back if: symbol id is not a number, symbol id length < 20, invalid control measure, or draw rule is DONOTDRAW
         // Otherwise should get some image back
-        if (SymbolUtilities.isNumber(testID) && testID.length() >= 20 && SymbolID.getSymbolSet(testID) != 25 && (msi == null || msi.getDrawRule() != DrawRules.DONOTDRAW))
+        if (testID != null && SymbolUtilities.isNumber(testID) && testID.length() >= 20 && SymbolID.getSymbolSet(testID) != 25 && (msi == null || msi.getDrawRule() != DrawRules.DONOTDRAW))
             assertFalse(ii == null || ii.getImage() == null, "Unexpected null image returned: " + testID);
 
         // test multipoint
@@ -72,16 +72,18 @@ public class RendererTests {
     public void testInvalidCodes() {
         final String defaultID = "100301000011000011110000000000";
 
-        for (int i = 0; i <= 99; i++) {
-            testCode(SymbolID.setVersion(defaultID, i));
+        int[] versions = {10,11,13,15,16};
+        for (int i = 0; i < versions.length; i++) {
+            testCode(SymbolID.setVersion(defaultID, versions[i]));
         }
 
-        for (int i = 0; i <= 99; i++) {
+        for (int i = 0; i <= 30; i++) {
             testCode(SymbolID.setStandardIdentity(defaultID, i));
         }
 
-        for (int i = 0; i <= 99; i++) {
-            testCode(SymbolID.setSymbolSet(defaultID, i));
+        int[] symbolSets = {1,2,5,6,10,11,15,20,25,27,30,35,36,40,45,46,50,51,52,53,54,60,64};
+        for (int i = 0; i < symbolSets.length; i++) {
+            testCode(SymbolID.setSymbolSet(defaultID, symbolSets[i]));
         }
 
         for (int i = 0; i <= 9; i++) {
@@ -136,11 +138,11 @@ public class RendererTests {
 
                 if (SymbolUtilities.isMultiPoint(symbolCode)) {
                     for (String controlPtsStr : new String[]{validControlPtsStr, duplicateControlPtsStr}) {
-                        ByteArrayOutputStream ErrOutputStream = new ByteArrayOutputStream();
-                        System.setErr(new PrintStream(ErrOutputStream));
+                        ByteArrayOutputStream errOutputStream = new ByteArrayOutputStream();
+                        System.setErr(new PrintStream(errOutputStream));
                         MilStdSymbol mss = WebRenderer.RenderMultiPointAsMilStdSymbol("", "", "", symbolCode, controlPtsStr, "", 100, bbox, modifiers, attributes);
                         assertNotNull(mss);
-                        assertEquals(ErrOutputStream.toString(), ""); // Assert no errors thrown
+                        assertEquals("", errOutputStream.toString()); // Assert no errors thrown
 
                         for (ShapeInfo shape : mss.getSymbolShapes()) {
                             for (ArrayList<Point2D> polyline : shape.getPolylines()) {

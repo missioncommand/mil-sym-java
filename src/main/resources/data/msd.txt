@@ -740,7 +740,9 @@
 	Maneuver Areas			150000	10,11				
 		Area		150100	10,11	Area	Area1
 		Assembly Area		150200	10,11	Area	Area1	T	
-		Occupied Assembly Area		150300	10,11	Area	Area1	T	
+		Occupied Assembly Area		150300	10,11	Area	Area1	T
+			Occupied Assembly Area with Offset Unit	150301	10	Area	Area1	T
+			Occupied Assembly Area with Offset Units	150302	10	Area	Area1	T
 		Action Area		150500	10,11				
 			Joint Tactical Action Area (JTAA)	150501	10,11	Area	Area1	T,N,W,W1	
 			Submarine Action Area (SAA)	150502	10,11	Area	Area1	T,N,W,W1	

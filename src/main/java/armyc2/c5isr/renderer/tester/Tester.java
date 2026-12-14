@@ -9,6 +9,7 @@ import armyc2.c5isr.renderer.MilStdIconRenderer;
 import armyc2.c5isr.renderer.SinglePointRenderer;
 import armyc2.c5isr.renderer.utilities.*;
 import armyc2.c5isr.web.render.WebRenderer;
+import org.gavaghan.geodesy.GlobalCoordinates;
 
 import java.awt.*;
 import java.awt.datatransfer.Clipboard;
@@ -1243,6 +1244,36 @@ public class Tester extends javax.swing.JFrame {
             System.out.println("Updated Code: " + code);
             System.out.println("Int Value: " + SymbolID.getHQTFD(code));
             System.out.println("Char Value: " + SymbolID2.getHQTFDU(code));//*/
+
+            //Test Geodesy functions
+            /*GlobalCoordinates gc1 = new GlobalCoordinates(35.843263880416146,-91.80484846798741);
+            GlobalCoordinates gc2 = new GlobalCoordinates(38.758926329058774,-87.37006605395261);
+            GlobalCoordinates gc3 = new GlobalCoordinates(39.178819768399634,-84.48278382654848);
+            GlobalCoordinates gcMid = GeodesyHelper.calculateMidpoint(gc1,gc2);
+            //to get a perpendicular line from the mid point, need to get bearing between mid point and pt2
+            //because the bearing changes as you travel along the line.  Using the old bearing will results
+            //in something closer to 89 degrees instead of the perpendicular 90 degrees we're
+            //going for when we call pointAtDistance
+            GlobalCoordinates gcCtrlPt = GeodesyHelper.calculatePointAtDistance(gcMid,GeodesyHelper.calculateBearing(gcMid,gc2)-90,10000/2);
+            GlobalCoordinates intersection = GeodesyHelper.calculateClosestPointOnLine(gc1,gc2,gcCtrlPt);
+            double distance = GeodesyHelper.calculateDistanceBetweenPoints(gcCtrlPt,intersection);
+
+            GlobalCoordinates gc4 = new GlobalCoordinates(35.76090885095603,-78.85481848366847);
+            GlobalCoordinates gcProjected = GeodesyHelper.calculatePointAtDistance(gc4,325,10000);
+            GlobalCoordinates gcTak = new GlobalCoordinates(35.8347193450658,-78.91830128451359);//tak shortened 35.8347193,-78.9183013
+            GlobalCoordinates gcTakShort = new GlobalCoordinates(35.8347193,-78.9183013);//tak shortened 35.8347193,-78.9183013
+            double distance2 = GeodesyHelper.calculateDistanceBetweenPoints(gc4,gcProjected);
+            double distance3 = GeodesyHelper.calculateDistanceBetweenPoints(gcProjected, gcTak);
+            double distance4 = GeodesyHelper.calculateDistanceBetweenPoints(gcProjected, gcTakShort);
+            //tak shortened center: "35.7609089,-78.8548185"
+            GlobalCoordinates gcTakShortCenter = new GlobalCoordinates(35.7609089,-78.8548185);
+            double distance5 = GeodesyHelper.calculateDistanceBetweenPoints(gcTakShortCenter, gcTakShort);
+            //tak at 45 degrees: "35.888264369664,-78.69818962521543"
+
+            double angle1 = GeodesyHelper.calculateBearing(gc4, gcProjected);
+            double angle2 = GeodesyHelper.calculateBearing(gc4, gcTak);
+            double angle3 = GeodesyHelper.calculateBearing(gc4, gcTakShort);
+            double angle4 = GeodesyHelper.calculateBearing(gcTakShortCenter, gcTakShort);//*/
 
         }
         else if (drawMode == drawModeMPDraw)

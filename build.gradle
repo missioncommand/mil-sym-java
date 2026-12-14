@@ -27,7 +27,7 @@ java {
 
 
 group = 'armyc2.c5isr.renderer'
-version = '2.10.1'
+version = '2.10.2'
 
 repositories {
     mavenCentral()
@@ -141,6 +141,11 @@ jar {
 
 test {
     useJUnitPlatform()
+    testLogging {
+        // Show exception message and full stack trace details
+        exceptionFormat = 'full'
+        events = ["failed", "skipped"]
+    }
 }
 
 publishing {

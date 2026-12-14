@@ -570,6 +570,10 @@ public final class WebRenderer /* extends Applet */ {
 					returnVal = SymbolID.setEntityCode(returnVal,270801);//Mined Area
 					returnVal = SymbolID.setHQTFD(returnVal,SymbolID.HQTFD_FeintDummy);
 					break;
+				case 150301://Occupied Assembly Area with Offset Unit (APP6D Only)
+				case 150302://Occupied Assembly Area with Offset Units (APP6D Only)
+					returnVal = SymbolID.setEntityCode(returnVal,150300);//Occupied Assembly Area (APP6D Only)
+					break;
 			}
 			//TODO: Update Modifiers if necessary or handle in Modifier2
 			if(version == SymbolID.Version_APP6Ech2)
