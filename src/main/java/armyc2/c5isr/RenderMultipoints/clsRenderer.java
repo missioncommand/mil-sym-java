@@ -1493,11 +1493,13 @@ public final class clsRenderer {
             TGLight tg = clsRenderer.createTGLightFromMilStdSymbol(mss, converter);
             ArrayList<ShapeInfo> shapeInfos = new ArrayList();
             ArrayList<ShapeInfo> modifierShapeInfos = new ArrayList();
-            if (intersectsClipArea(tg, converter, clipArea)) {
+            if (intersectsClipArea(tg, converter, clipArea))
                 render_GE(tg, shapeInfos, modifierShapeInfos, converter, clipArea, g2d);
-            }
+            else
+                tg.set_WasClipped(true);
             mss.setSymbolShapes(shapeInfos);
             mss.setModifierShapes(modifierShapeInfos);
+            mss.setWasClipped(tg.get_WasClipped());
         } catch (Exception exc) {
             ErrorLogger.LogException("clsRenderer", "renderWithPolylines",
                     new RendererException("Failed inside renderWithPolylines", exc));
@@ -1518,12 +1520,13 @@ public final class clsRenderer {
             TGLight tg = clsRenderer.createTGLightFromMilStdSymbol(mss, converter);
             ArrayList<ShapeInfo> shapeInfos = new ArrayList();
             ArrayList<ShapeInfo> modifierShapeInfos = new ArrayList();
-            if (intersectsClipArea(tg, converter, clipArea)) {
+            if (intersectsClipArea(tg, converter, clipArea))
                 render_GE(tg, shapeInfos, modifierShapeInfos, converter, clipArea);
-            }
+            else
+                tg.set_WasClipped(true);
             mss.setSymbolShapes(shapeInfos);
             mss.setModifierShapes(modifierShapeInfos);
-            mss.set_WasClipped(tg.get_WasClipped());
+            mss.setWasClipped(tg.get_WasClipped());
         } catch (Exception exc) {
             ErrorLogger.LogException("clsRenderer", "renderWithPolylines",
                     new RendererException("Failed inside renderWithPolylines", exc));
